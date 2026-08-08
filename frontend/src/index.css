@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gym-dark text-slate-100 antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fff600;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 246, 0, 0.12);
+}
+
+.glass-card {
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 246, 0, 0.08);
+}
+
+/* Radial Vignette for Hero Background */
+.bg-radial-vignette {
+  background: radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+/* Text Gradients */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #ffffff 0%, #fff600 50%, #d6ce00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gold Button Styling */
+.btn-gold {
+  @apply bg-[#fff600] hover:bg-[#e6dc00] text-black font-black py-3 px-6 rounded-xl shadow-glow-gold transition-all duration-300 transform active:scale-95 flex items-center justify-center gap-2;
+}
+
+.btn-outline-gold {
+  @apply border border-[#fff600]/60 hover:border-[#fff600] text-[#fff600] hover:text-black hover:bg-[#fff600] font-semibold py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-2;
+}
+
+/* Marquee Ticker Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
